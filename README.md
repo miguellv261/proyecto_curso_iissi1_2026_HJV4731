@@ -6,7 +6,6 @@
  - Jerez Gavira, Alejandro
  - Alaya Sotillo, José
 
-RN DE AFORO, RN CLASE EN SALA, RN MEMBRESIA, TRIGGER ENTRENADOR
 
 
 ## 1. Introducción al problema
@@ -86,7 +85,7 @@ Es el cliente registrado en el gimnasio. Sus funciones principales serán:
 
 #### R.F.01. Listado de socios
 
-Como recepcionista  
+Como administrador  
 quiero consultar el listado completo de socios  
 para localizar rápidamente a cualquier socio registrado.
 
@@ -98,7 +97,7 @@ para localizar rápidamente a cualquier socio registrado.
 
 #### R.F.02. Creación de socios
 
-Como recepcionista  
+Como administrador  
 quiero registrar un nuevo socio  
 para mantener actualizada la información del gimnasio.
 
@@ -111,7 +110,7 @@ para mantener actualizada la información del gimnasio.
 
 #### R.F.03. Edición de socios
 
-Como recepcionista  
+Como administrador  
 quiero modificar los datos de un socio  
 para mantener su información correcta y actualizada.
 
@@ -185,7 +184,7 @@ para retirar el acceso a quien ya no gestiona el gimnasio.
 
 #### R.F.09. Listado de membresías
 
-Como recepcionista  
+Como administrador  
 quiero consultar las membresías ofrecidas  
 para informar a los clientes.
 
@@ -384,7 +383,7 @@ para retirar de la programación las clases que no se van a impartir.
 
 #### R.F.25. Listado de reservas
 
-Como recepcionista  
+Como administrador  
 quiero consultar las reservas de los socios  
 para ayudarles con sus gestiones.
 
@@ -436,7 +435,7 @@ para corregir registros erróneos.
 
 #### R.F.29. Listado de pagos
 
-Como recepcionista  
+Como administrador  
 quiero consultar los pagos realizados  
 para mantener actualizada la situación de los socios.
 
@@ -449,7 +448,7 @@ para mantener actualizada la situación de los socios.
 
 #### R.F.30. Creación de pagos
 
-Como recepcionista  
+Como administrador 
 quiero registrar un pago de un socio  
 para mantener actualizada su situación económica.
 
@@ -462,7 +461,7 @@ para mantener actualizada su situación económica.
 
 #### R.F.31. Edición de pagos
 
-Como recepcionista  
+Como administrador  
 quiero modificar los datos de un pago  
 para corregir errores en el registro.
 
@@ -487,7 +486,7 @@ para depurar registros duplicados o erróneos.
 
 #### R.F.37. Asignación o renovación de la membresía de un socio
 
-Como recepcionista  
+Como administrador 
 quiero asignar o renovar la membresía de un socio  
 para que pueda reservar clases mientras su membresía esté vigente.
 
@@ -518,7 +517,7 @@ para decidir cuál reservar antes de que se complete.
 
 ##### RI-01. Información de los socios
 
-De cada socio se almacenará: en linea,,,,
+De cada socio se almacenará:
 
 - Identificador único.
 - DNI.
@@ -679,7 +678,7 @@ Cada fila es un requisito general (RG) y cada columna una operación. En cada ce
 | **RG-06. Clases** | **R.F.21** · Socio<br>Consultar clases | **R.F.22** · Administrador<br>Programar clase | **R.F.23** · Administrador<br>Modificar clase | **R.F.24** · Administrador<br>Eliminar clase | **R.F.38** · Socio<br>Consultar plazas disponibles de una clase |
 | **RG-07. Reservas** | **R.F.25** · Recepcionista<br>Consultar reservas | **R.F.26** · Socio<br>Reservar clase | **R.F.27** · Socio<br>Cancelar o cambiar reserva | **R.F.28** · Administrador<br>Eliminar reserva | |
 | **RG-08. Pagos** | **R.F.29** · Recepcionista<br>Consultar pagos | **R.F.30** · Recepcionista<br>Registrar pago | **R.F.31** · Recepcionista<br>Corregir pago | **R.F.32** · Administrador<br>Eliminar pago | |
-| **RG-09. Asistencias** | **R.F.33** · Entrenador<br>Consultar asistencias | **R.F.34** · Recepcionista<br>Registrar asistencia | **R.F.35** · Recepcionista<br>Corregir asistencia | **R.F.36** · Administrador<br>Eliminar asistencia | |
+
 
 ### 3.3. Requisitos no funcionales (opcional)
 
@@ -748,7 +747,7 @@ para consultar mis datos y reservar clases cuando lo necesite.
 - **RN-02 (Control de aforo):** El número máximo de participantes de una clase no podrá superar el aforo de la sala asignada. El número de reservas activas tampoco superará el máximo de la clase.
 - **RN-03 (Coincidencia de clases reservadas):** Un socio no podrá reservar dos clases cuyos horarios coincidan total o parcialmente.
 - **RN-04 (Disponibilidad de entrenadores y salas):** Un entrenador no podrá impartir dos clases simultáneamente, ni una sala alojar dos clases concurrentes.
-- **RN-05 (trigger entrenador):** 
+- **RN-05 (trigger entrenador):** Un entrenador cuyo estado laboral no sea 'activo' no puede ser asignado a nuevas clases.
 
 
 ---
@@ -886,29 +885,33 @@ Esta estrategia permite mantener los atributos comunes (`dni`, `nombre`, `apelli
 
 De esta manera, se evita duplicar información común y se consigue una estructura organizada, clara y fácil de mantener.
 
+Usuarios (usuarioId [PK], dni [AK], nombre, apellidos, email [AK], telefono, contrasena, fechaAlta, tipoUsuario)
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
+Administradores (usuarioId [PK, FK -> Usuarios])
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+Entrenadores (usuarioId [PK, FK -> Usuarios], especialidad, fechaContratacion, estadoLaboral)
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+Membresias (membresiaId [PK], nombre [AK], descripcion, precio, duracionDias, serviciosIncluidos, estadoDisponibilidad)
 
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
--- fin entregable 3 --
+Socios (usuarioId [PK, FK -> Usuarios], fechaNacimiento, direccion, estado, membresiaActualId [FK -> Membresias], fechaInicioMembresia)
+
+Inscripciones (inscripcionId [PK], socioId [FK -> Socios], membresiaId [FK -> Membresias], fechaInicio, fechaFin, estado)
+
+Pagos (pagoId [PK], inscripcionId [FK -> Inscripciones], fecha, importe, metodoPago, concepto, estado)
+
+Salas (salaId [PK], nombre [AK], ubicacion, aforoMaximo, tipoActividad, estadoDisponibilidad)
+
+Clases (claseId [PK], nombre, descripcion, fecha, horaInicio, duracionMinutos, nivelDificultad, maxParticipantes, entrenadorId [FK -> Entrenadores], salaId [FK -> Salas], estado)
+
+Reservas (reservaId [PK], socioId [FK -> Socios], claseId [FK -> Clases], fechaHoraRealizacion, estado)
+
+
+### 9. Scripts:
+- [Creación de tablas y restricciones](sql/1.scripts_tablas_restricciones.sql)
+- [Funciones y procedimientos](sql/2.scripts_funciones_procedimientos.sql)
+- [Cursores y consultas](sql/3.scripts_cursores_consultas.sql)
+- [Triggers](sql/4.scripts_triggers.sql)
+- [Poblado de tablas](sql/5.script_poblado_tablas.sql)
 
 ## Referencias
 

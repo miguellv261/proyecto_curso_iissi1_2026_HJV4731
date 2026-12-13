@@ -906,13 +906,13 @@ Clases (claseId [PK], nombre, descripcion, fecha, horaInicio, duracionMinutos, n
 Reservas (reservaId [PK], socioId [FK -> Socios], claseId [FK -> Clases], fechaHoraRealizacion, estado)
 
 
-### 9. Scripts:
-- [Creación de tablas y restricciones](sql/1.scripts_tablas_restricciones.sql)
-- [Funciones y procedimientos](sql/2.scripts_funciones_procedimientos.sql)
-- [Cursores y consultas](sql/3.scripts_cursores_consultas.sql)
-- [Triggers](sql/4.scripts_triggers.sql)
-- [Poblado de tablas](sql/5.script_poblado_tablas.sql)
+## 9. Scripts:
 
+- [Creación de tablas y restricciones](1.scripts_tablas_restricciones.sql)
+- [Funciones y procedimientos](2.scripts_funciones_procedimientos.sql)
+- [Cursores y consultas](3.scripts_cursores_consultas.sql)
+- [Triggers](4.scripts_triggers.sql)
+- [Poblado de tablas](5.script_poblado_tablas.sql)
 ## Referencias
 
 
